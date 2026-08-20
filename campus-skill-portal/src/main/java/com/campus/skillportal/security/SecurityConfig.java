@@ -134,7 +134,7 @@ public class SecurityConfig {
 
     // ─── Inner JWT Filter Class ───────────────────────────────────────────────
 
-    @Component
+    
     public static class JwtAuthFilter extends OncePerRequestFilter {
 
         private static final Logger logger = LoggerFactory.getLogger(JwtAuthFilter.class);

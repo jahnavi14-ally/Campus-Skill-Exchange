@@ -19,22 +19,43 @@ import java.time.LocalDateTime;
 @Builder
 public class Skill {
 
+    // ─── Skill Type ──────────────────────────────────────────────────────────
+
     public enum SkillType {
-        OFFERED, WANTED
+        OFFERED,
+        WANTED
     }
 
+    // ─── Proficiency Level ────────────────────────────────────────────────────
+
     public enum ProficiencyLevel {
-        BEGINNER, INTERMEDIATE, ADVANCED, EXPERT
+        BEGINNER,
+        INTERMEDIATE,
+        ADVANCED,
+        EXPERT
     }
+
+    // ─── Skill Status ─────────────────────────────────────────────────────────
+
+    public enum SkillStatus {
+        ACTIVE,
+        INACTIVE
+    }
+
+    // ─── Primary Key ─────────────────────────────────────────────────────────
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // ─── User ─────────────────────────────────────────────────────────────────
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     @JsonIgnore
     private User user;
+
+    // ─── Skill Information ────────────────────────────────────────────────────
 
     @NotBlank
     @Size(max = 100)
@@ -47,20 +68,34 @@ public class Skill {
     @Size(max = 500)
     private String description;
 
+    // ─── Skill Type ───────────────────────────────────────────────────────────
+
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "skill_type", nullable = false)
     private SkillType skillType;
 
+    // ─── Proficiency ──────────────────────────────────────────────────────────
+
     @Enumerated(EnumType.STRING)
     @Column(name = "proficiency_level")
     private ProficiencyLevel proficiencyLevel;
+
+    // ─── Status ───────────────────────────────────────────────────────────────
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private SkillStatus status = SkillStatus.ACTIVE;
+
+    // ─── Created At ───────────────────────────────────────────────────────────
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    // Convenience getter for user ID
+    // ─── Convenience Getters ──────────────────────────────────────────────────
+
     @Transient
     public Long getUserId() {
         return user != null ? user.getId() : null;

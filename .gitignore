@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Eclipse
+.metadata/
+.settings/
+.classpath
+.project
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Java / Spring Boot
+target/
+build/
+.gradle/
+
+# Node / React
+node_modules/
+dist/
+
+# Environment / secrets
+.env
+.env.*
+
+# Archives
+*.zip
+.DS_Store
+frontend.zip
